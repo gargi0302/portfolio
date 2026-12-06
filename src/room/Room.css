@@ -1,0 +1,150 @@
+.stage {
+  position: relative;
+  aspect-ratio: 860/820;
+  background: var(--stage);
+  outline: none;
+}
+.stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.obj,
+.bookhit,
+.hs {
+  cursor: pointer;
+}
+.obj:hover,
+.obj.near {
+  filter: drop-shadow(0 0 1.5px #111) drop-shadow(0 0 7px rgba(255, 216, 77, 0.95));
+}
+.book {
+  transition: transform 0.2s;
+}
+.book.lift {
+  transform: translate(-4px, -6px);
+}
+.obj:focus,
+.bookhit:focus {
+  outline: none;
+}
+.hs .ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.av.walk .bob {
+  animation: bob 0.3s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  to {
+    transform: translateY(-5px);
+  }
+}
+.tag {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 16px)) rotate(var(--r, -2deg));
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1.5px solid #111;
+  color: #111;
+  font:
+    700 13px Inter,
+    sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 #111;
+}
+.tag:hover,
+.tag.on {
+  background: #111 !important;
+  color: #fff;
+}
+/* Invisible extension so each tag is at least 44px tall to click. */
+.tag::after {
+  content: '';
+  position: absolute;
+  inset: -9px 0;
+}
+@media (min-width: 901px) {
+  .stage {
+    aspect-ratio: auto;
+    min-height: 520px;
+  }
+}
+.keys {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  background: var(--win);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  box-shadow: 0 3px 0 var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  max-width: calc(100% - 28px);
+}
+.keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.keys .muted {
+  color: var(--mute);
+  font-weight: 500;
+}
+.k {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 1.5px solid #111;
+  border-radius: 7px;
+  background: var(--y);
+  color: #111;
+  font:
+    700 13px Inter,
+    sans-serif;
+  box-shadow: 0 2px 0 #111;
+}
+.k.go-key {
+  background: var(--o);
+}
+.keys .mob {
+  display: none;
+}
+@media (max-width: 640px) {
+  .keys {
+    left: 8px;
+    bottom: 8px;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  .keys .dsk {
+    display: none;
+  }
+  .keys .mob {
+    display: inline-flex;
+  }
+  .tag {
+    display: none;
+  }
+}

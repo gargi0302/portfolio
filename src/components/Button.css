@@ -1,0 +1,33 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid #111;
+  color: #111;
+  box-shadow: 0 4px 0 #111;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+  cursor: pointer;
+  font-size: 15px;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #111;
+}
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #111;
+}
+/* Window-coloured variant (pager, "Back to the room"). */
+.btn.plain {
+  background: var(--win);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: 0 4px 0 var(--line);
+}

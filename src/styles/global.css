@@ -1,0 +1,95 @@
+/* Base rules and shared primitives, copied from reference.html. */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(var(--gl) 1px, transparent 1px), linear-gradient(90deg, var(--gl) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font:
+    16px/1.6 Inter,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0;
+  text-wrap: balance;
+}
+h4,
+h5 {
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+.desk {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 max(4vw, 14px) 40px;
+}
+.view {
+  display: grid;
+  gap: clamp(18px, 2.4vw, 28px);
+}
+.in {
+  padding: clamp(18px, 3vw, 36px);
+}
+.hand {
+  font:
+    600 22px/1.15 Caveat,
+    cursive;
+}
+.note {
+  font-size: 13px;
+  color: var(--mute);
+}
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ph {
+  padding: clamp(18px, 3vw, 30px) clamp(18px, 3vw, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.ph h1 {
+  font-size: clamp(56px, 9vw, 116px);
+  line-height: 0.9;
+}
+.ph p {
+  max-width: 42ch;
+  color: var(--mute);
+}
+:focus-visible {
+  outline: 3px solid var(--o);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

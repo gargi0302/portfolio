@@ -1,0 +1,12 @@
+.stk {
+  display: inline-block;
+  padding: 5px 13px;
+  border: 1.5px solid #111;
+  border-radius: 8px;
+  font:
+    700 14px Inter,
+    sans-serif;
+  color: #111;
+  transform: rotate(var(--r, -2deg));
+  white-space: nowrap;
+}

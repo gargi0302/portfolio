@@ -1,0 +1,7 @@
+node_modules
+dist
+compare
+*.local
+.DS_Store
+lighthouse-*.html
+lighthouse-*.json

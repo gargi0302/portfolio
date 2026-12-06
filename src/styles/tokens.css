@@ -1,0 +1,35 @@
+/* Design tokens, copied verbatim from reference.html.
+   Theme follows prefers-color-scheme; <html data-theme="light|dark"> forces one. */
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(#ebebeb, #141418);
+  --gl: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.05));
+  --win: light-dark(#ffffff, #1d1d23);
+  --ink: light-dark(#111111, #f1f1f3);
+  --mute: light-dark(#55555f, #a9a9b6);
+  --line: light-dark(#111111, #3b3b46);
+  --hair: light-dark(#e6e6e6, #2f2f38);
+  --soft: light-dark(#f4f4f2, #25252c);
+  --y: #ffd84d;
+  --p: #ff9ccf;
+  --g: #86e3a8;
+  --b: #7fb0ff;
+  --o: #ff6a3d;
+  --k: #121214;
+  --paper: #fbfaf6;
+  --wall: light-dark(#e3e2ff, #2d3160);
+  --floor: light-dark(#e3ad7f, #6a4630);
+  --wood: light-dark(#a8714b, #5a3b28);
+  --wood2: light-dark(#7d4f33, #3f281b);
+  --cork: light-dark(#d9a66d, #7a5537);
+  --screen: light-dark(#f5f6ff, #1a1d45);
+  --sky: light-dark(#fff1bf, #0b0d26);
+  --beam: light-dark(rgba(255, 255, 255, 0.35), rgba(160, 170, 255, 0.08));
+  --stage: light-dark(#f7f6fb, #18181e);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

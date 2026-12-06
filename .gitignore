@@ -5,3 +5,6 @@ compare
 .DS_Store
 lighthouse-*.html
 lighthouse-*.json
+
+.vercel
+.env*

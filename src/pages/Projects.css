@@ -1,0 +1,88 @@
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+.pc {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+  box-shadow: 0 4px 0 var(--line);
+}
+.pc:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 var(--line);
+}
+.pc.big {
+  grid-column: span 3;
+}
+.pc .cv {
+  padding: 22px 22px 18px;
+  color: #111;
+  border-bottom: 1.5px solid var(--line);
+  position: relative;
+}
+.pc .cv.dark {
+  background: var(--k);
+  color: #fbfaf6;
+}
+.pc h2 {
+  font-size: clamp(44px, 5vw, 68px);
+  line-height: 0.9;
+}
+.pc .cv p {
+  font-weight: 600;
+  margin-top: 8px;
+}
+.pc .cv .stk {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.pc .bd {
+  padding: 16px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.pc .bd p {
+  font-size: 15px;
+}
+.pc .open {
+  margin-top: auto;
+  font-weight: 700;
+}
+/* The dashed Attribiq strip under the grid. */
+.strip {
+  border-style: dashed;
+  text-decoration: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 24px;
+}
+.strip h2 {
+  font-size: 40px;
+}
+@media (max-width: 900px) {
+  .pc,
+  .pc.big {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 620px) {
+  .pgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pc,
+  .pc.big {
+    grid-column: auto;
+  }
+}

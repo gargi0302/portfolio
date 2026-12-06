@@ -1,0 +1,18 @@
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pager .btn {
+  background: var(--win);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: 0 4px 0 var(--line);
+}
+.pager .btn.mid {
+  background: var(--y);
+  color: #111;
+  border-color: #111;
+  box-shadow: 0 4px 0 #111;
+}

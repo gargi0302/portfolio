@@ -1,0 +1,28 @@
+.flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  counter-reset: f;
+}
+.flow.flush {
+  margin-top: 0;
+}
+.flow li {
+  padding: 12px 14px;
+  background: var(--soft);
+  border: 1.5px solid var(--hair);
+  border-radius: 10px;
+  font-size: 14px;
+  counter-increment: f;
+}
+.flow li::before {
+  content: counter(f);
+  display: block;
+  font:
+    400 20px Anton,
+    sans-serif;
+  margin-bottom: 2px;
+}

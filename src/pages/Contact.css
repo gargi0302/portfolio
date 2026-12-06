@@ -1,0 +1,100 @@
+.ct {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: center;
+}
+.ct h1 {
+  font-size: clamp(64px, 9vw, 124px);
+  line-height: 0.88;
+}
+.ct p {
+  font-size: 18px;
+  margin-top: 12px;
+  max-width: 36ch;
+}
+.smile {
+  width: clamp(110px, 14vw, 170px);
+  height: auto;
+}
+.cl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.cl li {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 16px;
+  border: 1.5px solid #111;
+  border-radius: 10px;
+  color: #111;
+  box-shadow: 0 4px 0 #111;
+  min-height: 52px;
+}
+.cl li b {
+  font-weight: 700;
+}
+.cl li a,
+.cl li span {
+  font-weight: 600;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  color: #111;
+}
+.cl li span.pend {
+  font-weight: 500;
+  font-size: 14px;
+  opacity: 0.75;
+}
+.cp {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid #111;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font:
+    700 13px Inter,
+    sans-serif;
+  cursor: pointer;
+}
+.cp:hover {
+  background: #111;
+  color: #fff;
+}
+/* Invisible hit areas so links and Copy buttons are at least 44px tall to tap. */
+.cl li a,
+.cp {
+  position: relative;
+}
+.cl li a::after {
+  content: '';
+  position: absolute;
+  inset: -10px 0;
+}
+.cp::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+.view > .back {
+  justify-self: start;
+}
+@media (max-width: 860px) {
+  .ct {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .cl {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 520px) {
+  .ct {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

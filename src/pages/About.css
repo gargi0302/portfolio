@@ -1,0 +1,123 @@
+.ab {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 28px 40px;
+  align-items: start;
+}
+.in.ab {
+  padding-top: 10px;
+}
+.pol {
+  background: var(--paper);
+  border: 1.5px solid #111;
+  padding: 12px 12px 14px;
+  transform: rotate(-3deg);
+  position: relative;
+  max-width: 260px;
+  color: #111;
+}
+.pol .phd {
+  aspect-ratio: 4/5;
+  border: 2px dashed #b9b9b9;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  padding: 12px;
+}
+/* Hook for the real photo: fills the frame once photo.src is set. */
+.pol img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.pol p {
+  text-align: center;
+  margin-top: 10px;
+}
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 26px;
+  background: rgba(255, 216, 77, 0.85);
+  transform: translateX(-50%) rotate(4deg);
+}
+.lead {
+  font-size: clamp(19px, 2vw, 22px);
+  line-height: 1.5;
+}
+.how {
+  margin-top: 24px;
+  display: grid;
+  gap: 12px;
+}
+.how div {
+  border-left: 4px solid var(--o);
+  padding-left: 14px;
+  font-size: 15px;
+}
+.how b {
+  display: block;
+}
+.ab h4 {
+  font-size: 17px;
+}
+.ab .pr + h4 {
+  margin-top: 22px;
+}
+.ab h4 + .stack {
+  margin-top: 8px;
+}
+.ab .btn {
+  margin-top: 22px;
+}
+.pr {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.pr li {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  gap: 8px;
+  font-size: 15px;
+  align-items: start;
+}
+.pr li i {
+  font:
+    400 22px/1 Anton,
+    sans-serif;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border: 1.5px solid #111;
+  border-radius: 8px;
+  color: #111;
+}
+.pr li strong {
+  display: block;
+}
+@media (max-width: 960px) {
+  .ab {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  }
+  .ab > div:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 600px) {
+  .ab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pol {
+    margin-inline: auto;
+  }
+}

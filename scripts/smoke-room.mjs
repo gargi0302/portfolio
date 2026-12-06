@@ -14,6 +14,16 @@ const avatar = () => page.locator('.av').getAttribute('transform');
 await page.goto(BASE + '/');
 await page.waitForLoadState('networkidle');
 log('title:', await page.title());
+// Each tag must sit centred over its hotspot.
+const offsets = await page.evaluate(() => {
+  const hs = [...document.querySelectorAll('.hs')];
+  return [...document.querySelectorAll('.tag')].map((t, i) => {
+    const st = t.parentElement.getBoundingClientRect();
+    const c = hs[i].getBoundingClientRect();
+    return Math.round(Math.abs(parseFloat(t.style.left) - (c.left + c.width / 2 - st.left)));
+  });
+});
+log('tag offset from hotspot (px, expect 0):', offsets);
 log('avatar start:', await avatar(), '| hint:', await hint());
 
 // Walk right with D for ~500ms

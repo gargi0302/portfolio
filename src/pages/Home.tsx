@@ -37,7 +37,7 @@ export default function Home() {
               avatarRef={avatarRef}
               avatarFaceRef={avatarFaceRef}
             />
-            <RoomTags stageRef={stageRef} hotspotRefs={hotspotRefs} near={near} onOpen={open} />
+            <RoomTags hotspotRefs={hotspotRefs} near={near} onOpen={open} />
             <div className="keys" aria-hidden="true">
               <span className="dsk">
                 <kbd className="k">{k.left}</kbd>

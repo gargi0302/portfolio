@@ -1,9 +1,8 @@
-import { useLayoutEffect, useRef, type MutableRefObject, type RefObject } from 'react';
+import { useLayoutEffect, useRef, type MutableRefObject } from 'react';
 import { stickerStyle } from '../components/style';
 import { roomObjects } from '../data/site';
 
 interface Props {
-  stageRef: RefObject<HTMLDivElement>;
   hotspotRefs: MutableRefObject<(SVGGElement | null)[]>;
   near: number;
   onOpen: (i: number) => void;
@@ -13,11 +12,12 @@ interface Props {
  * HTML labels floating over the SVG hotspots. Positioned from the hotspots'
  * on-screen boxes, and re-placed whenever the stage resizes.
  */
-export function RoomTags({ stageRef, hotspotRefs, near, onOpen }: Props) {
+export function RoomTags({ hotspotRefs, near, onOpen }: Props) {
   const tagRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useLayoutEffect(() => {
-    const stage = stageRef.current;
+    // The stage is the tags' parent. (Its own ref isn't attached yet when a child's layout effect runs.)
+    const stage = tagRefs.current[0]?.parentElement;
     if (!stage) return;
     const place = () => {
       const r = stage.getBoundingClientRect();
@@ -34,7 +34,7 @@ export function RoomTags({ stageRef, hotspotRefs, near, onOpen }: Props) {
     const ro = new ResizeObserver(place);
     ro.observe(stage);
     return () => ro.disconnect();
-  }, [stageRef, hotspotRefs]);
+  }, [hotspotRefs]);
 
   return (
     <>

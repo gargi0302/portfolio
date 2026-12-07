@@ -6,9 +6,10 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { nearestObject, P, PATH_LENGTH, pathPoint, STOPS } from './iso';
 import { walker } from './walkerStore';
 
-/** Walking speed with A/D, and the faster auto-walk speed, in path units per second. */
-const KEY_SPEED = 3.2;
-const AUTO_SPEED = 9;
+/** Walking speed with A/D, and the auto-walk speed when you click an object, in path units per second.
+    Lower = slower. (The prototype used 3.2 and 9.) */
+const KEY_SPEED = 2;
+const AUTO_SPEED = 4.5;
 /** Longest frame step, so a background tab doesn't teleport the avatar. */
 const MAX_DT = 0.05;
 

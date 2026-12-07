@@ -8,7 +8,7 @@ const errors = [];
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 page.on('pageerror', (e) => errors.push(String(e)));
 const log = (...a) => console.log(...a);
-const hint = () => page.locator('.hint').innerText();
+const hint = () => page.locator('.room .sr-only').innerText();
 const avatar = () => page.locator('.av').getAttribute('transform');
 
 await page.goto(BASE + '/');
@@ -38,8 +38,8 @@ log(
   await page.locator('.obj.near').count(),
   '| tag on:',
   await page.locator('.tag.on').allInnerTexts(),
-  '| go on:',
-  await page.locator('.go.on b').allInnerTexts(),
+  '| links left on panel (expect 0):',
+  await page.locator('.panel a').count(),
 );
 
 // E opens
@@ -84,11 +84,11 @@ await page.waitForFunction(() => location.pathname === '/', null, { timeout: 300
 log('unknown slug ->', page.url());
 
 // Panel button: walk then navigate
-await page.locator('.go').filter({ hasText: 'Contact' }).click();
+await page.locator('.tag').filter({ hasText: 'Contact' }).click();
 await page.waitForURL('**/contact', { timeout: 4000 });
 await page.waitForSelector('.ct h1');
 log(
-  'panel contact ->',
+  'tag contact ->',
   page.url(),
   '| title:',
   await page.title(),
@@ -105,9 +105,9 @@ log('copy reset:', await page.locator('.cp').first().innerText());
 // Reduced motion: navigates immediately
 const rm = await browser.newPage({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });
 await rm.goto(BASE + '/');
-await rm.locator('.go').first().click();
+await rm.locator('.tag').filter({ hasText: 'Projects' }).click();
 await rm.waitForURL('**/projects', { timeout: 1000 });
-log('reduced motion panel ->', rm.url());
+log('reduced motion tag ->', rm.url());
 log(
   'ring animation (reduced):',
   await rm.goto(BASE + '/').then(() =>

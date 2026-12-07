@@ -48,7 +48,6 @@ export default function Projects() {
       <Window label={projectsPage.windowLabel}>
         <div className="ph">
           <h1>{projectsPage.title}</h1>
-          <p>{projectsPage.intro}</p>
         </div>
       </Window>
       <div className="pgrid">

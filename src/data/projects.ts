@@ -114,7 +114,6 @@ const pending: ProjectLinks = { github: null, demo: null };
 export const projectsPage = {
   windowLabel: 'bookshelf / projects',
   title: 'Projects',
-  intro: 'Six books on the shelf. The thick ones, Luma, MinuteFlow and BioScan+, have full case studies.',
   allProjects: 'All projects',
   sections: { problem: 'The problem', built: 'What I built', next: "What I'm improving next" },
 };

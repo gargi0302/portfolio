@@ -312,8 +312,6 @@ const BOOK_TARGETS: { slug: ProjectSlug; faces: Face[]; label: string }[] = [
 export interface RoomProps {
   /** Object the avatar is standing at, or -1. */
   near: number;
-  /** Object highlighted from outside the room (hovered panel button), or null. */
-  highlight: number | null;
   onOpen: (i: number) => void;
   onBook: (slug: ProjectSlug) => void;
   hotspotRefs: MutableRefObject<(SVGGElement | null)[]>;
@@ -328,7 +326,6 @@ export interface RoomProps {
  */
 export const Room = memo(function Room({
   near,
-  highlight,
   onOpen,
   onBook,
   hotspotRefs,
@@ -339,7 +336,7 @@ export const Room = memo(function Room({
   const [focusBook, setFocusBook] = useState<ProjectSlug | null>(null);
   const lifted = (slug: ProjectSlug) => hoverBook === slug || focusBook === slug;
   // Hovering a book also lit the shelf in the prototype (the book was inside it).
-  const glow = (i: number) => near === i || highlight === i || (i === 1 && hoverBook !== null);
+  const glow = (i: number) => near === i || (i === 1 && hoverBook !== null);
 
   const onBookFocus = (slug: ProjectSlug) => (e: FocusEvent<SVGGElement>) =>
     setFocusBook(e.currentTarget.matches(':focus-visible') ? slug : null);

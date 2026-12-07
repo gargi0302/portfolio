@@ -1,25 +1,18 @@
-import { useRef, useState, type MouseEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { useRef } from 'react';
 import { Sticker } from '../components/Sticker';
 import { Window } from '../components/Window';
-import { cx, toneBg } from '../components/style';
 import { profile } from '../data/profile';
-import { homeButtons, roomCopy, roomObjects } from '../data/site';
+import { roomCopy, roomObjects } from '../data/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Room } from '../room/Room';
 import { RoomTags } from '../room/RoomTags';
 import { useWalker } from '../room/useWalker';
 import './Home.css';
 
-/** A plain left click (not a new-tab click) that the walk can take over. */
-const isPlainClick = (e: MouseEvent) =>
-  e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
-
 export default function Home() {
   useDocumentTitle(roomCopy.pageTitle);
-  const { near, open, openBook, reduce, stageRef, avatarRef, avatarFaceRef } = useWalker();
+  const { near, open, openBook, stageRef, avatarRef, avatarFaceRef } = useWalker();
   const hotspotRefs = useRef<(SVGGElement | null)[]>([]);
-  const [hover, setHover] = useState<number | null>(null);
   const nearObj = near >= 0 ? roomObjects[near] : undefined;
   const k = roomCopy.keys;
 
@@ -30,7 +23,6 @@ export default function Home() {
           <div className="stage" ref={stageRef} tabIndex={0} role="group" aria-label={roomCopy.stageLabel}>
             <Room
               near={near}
-              highlight={hover}
               onOpen={open}
               onBook={openBook}
               hotspotRefs={hotspotRefs}
@@ -62,44 +54,15 @@ export default function Home() {
               {profile.lastName}
             </h1>
             <p className="tl">{profile.tagline}</p>
-            <div className="gos">
-              {homeButtons.map((b, n) => (
-                <Link
-                  key={b.object}
-                  className={cx('go', near === b.object && 'on')}
-                  to={roomObjects[b.object]?.path ?? '/'}
-                  style={{ background: toneBg(b.tone) }}
-                  onClick={(e) => {
-                    // Walk there first; with reduced motion the link just navigates.
-                    if (reduce || !isPlainClick(e)) return;
-                    e.preventDefault();
-                    open(b.object);
-                  }}
-                  onMouseEnter={() => setHover(b.object)}
-                  onMouseLeave={() => setHover(null)}
-                >
-                  <i>{String(n + 1).padStart(2, '0')}</i>
-                  <span>
-                    <b>{b.title}</b>
-                    <small>{b.sub}</small>
-                  </span>
-                  <span className="ar">→</span>
-                </Link>
-              ))}
-            </div>
-            <p className="hint" aria-live="polite">
-              {nearObj ? (
+            {/* Announces the nearby object to screen readers (visually hidden). */}
+            <p className="sr-only" aria-live="polite">
+              {nearObj && (
                 <>
                   {roomCopy.nearBefore}
                   {nearObj.name}
                   {roomCopy.nearMiddle}
-                  <kbd>{k.open}</kbd>
+                  {k.open}
                   {roomCopy.nearAfter}
-                </>
-              ) : (
-                <>
-                  <span className="desk-only">{roomCopy.hintDesktop}</span>
-                  <span className="tap">{roomCopy.hintTouch}</span>
                 </>
               )}
             </p>

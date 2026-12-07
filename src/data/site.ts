@@ -73,17 +73,8 @@ export const roomObjects: RoomObject[] = [
   },
 ];
 
-/** The five big numbered buttons on the home panel. object = index into roomObjects. */
-export const homeButtons: { object: number; title: string; sub: string; tone: Tone }[] = [
-  { object: 1, title: 'Projects', sub: 'Six builds, three full case studies', tone: 'y' },
-  { object: 2, title: 'Experience & skills', sub: 'Datamatics, Harmiton and my stack', tone: 'b' },
-  { object: 3, title: 'About me', sub: "How I build, what I'm looking for", tone: 'g' },
-  { object: 4, title: 'Education', sub: 'B.Tech IT 2027, BloomBox', tone: 'p' },
-  { object: 0, title: 'Contact', sub: 'Email, LinkedIn, phone', tone: 'o' },
-];
-
 export const roomCopy = {
-  windowLabel: "gargi's-room.app",
+  windowLabel: 'walk up to the section you want to explore',
   pageTitle: 'Room',
   stageLabel: 'Interactive room. Use A and D or the arrow keys to walk, E to open.',
   roomLabel:
@@ -91,9 +82,7 @@ export const roomCopy = {
   doorSign: 'Say hello',
   pinboardNote: '2027',
   draftBookSuffix: ', in progress',
-  hintDesktop: 'Walk up to an object and the matching button lights up.',
-  hintTouch: 'Tap a glowing dot in the room, or a button above.',
-  /** "You're at {name}. Press [E] or click to open." */
+  /** Screen-reader status: "You're at {name}. Press E or click to open." */
   nearBefore: "You're at ",
   nearMiddle: '. Press ',
   nearAfter: ' or click to open.',

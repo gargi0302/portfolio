@@ -54,7 +54,7 @@ These are wired up and waiting for a value:
 - **GitHub profile**: set `github` in `profile.ts`. The GitHub row turns into a link with a Copy button.
 - **Project links**: set `links.github` / `links.demo` on a project. They show next to the cover note. Also
   update the cover `note` text, which currently says the links are being added.
-- **Photo**: put the image in `public/` and set `photo.src` in `about.ts`. It fills the polaroid.
+- **Photo**: `public/gargi.jpg`, set as `photo.src` in `about.ts`. Replace the file to change it; it fills the polaroid.
 - **Project screenshots**: add paths to a project's `screenshots` array. They aren't rendered yet: the
   gallery's design still needs to be agreed.
 

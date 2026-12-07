@@ -4,7 +4,7 @@ import type { Tone } from './types';
 export const site = {
   name: 'Gargi Joshi',
   initials: 'GJ',
-  role: 'AI · product · full-stack',
+  role: 'product · AI · full-stack',
   cta: "Let's talk",
 } as const;
 

@@ -5,8 +5,8 @@ export const profile = {
   lastName: 'Joshi',
   tagline: 'Building technology that makes everyday workflows smarter.',
   stickers: [
-    { label: 'AI & GenAI', tone: 'y', rotate: -3 },
-    { label: 'Product engineering', tone: 'p', rotate: 2 },
+    { label: 'Product', tone: 'y', rotate: -3 },
+    { label: 'AI & automation', tone: 'p', rotate: 2 },
     { label: 'Full-stack', tone: 'g', rotate: -1 },
   ] satisfies StickerSpec[],
 
@@ -40,7 +40,8 @@ export interface ContactRow {
 export const contactPage = {
   windowLabel: 'door / contact',
   title: "Let's talk",
-  intro: "I'm looking for internships in AI and GenAI, product engineering, and full-stack development.",
+  intro:
+    "I'm looking for internships in product management, AI product and AI automation, and technical product or software development.",
   copy: 'Copy',
   copied: 'Copied',
   copyFailed: 'Select to copy',

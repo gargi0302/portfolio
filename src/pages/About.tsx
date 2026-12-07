@@ -44,11 +44,13 @@ export default function About() {
                   <i style={{ background: toneBg(p.tone) }}>{i + 1}</i>
                   <span>
                     <strong>{p.title}</strong>
-                    {p.text}
+                    <span className="roles">{p.roles}</span>
+                    <span className="desc">{p.text}</span>
                   </span>
                 </li>
               ))}
             </ol>
+            <p className="also">{lookingFor.alsoOpen}</p>
             <h4>{drawnTo.title}</h4>
             <ChipStack items={drawnTo.topics} />
             <Button to="/contact" tone="o">

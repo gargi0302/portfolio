@@ -47,8 +47,8 @@
   transform: translateX(-50%) rotate(4deg);
 }
 .lead {
-  font-size: clamp(19px, 2vw, 22px);
-  line-height: 1.5;
+  font-size: clamp(17px, 1.7vw, 19px);
+  line-height: 1.55;
 }
 .how {
   margin-top: 24px;
@@ -58,16 +58,13 @@
 .how div {
   border-left: 4px solid var(--o);
   padding-left: 14px;
-  font-size: 15px;
+  font-size: 14px;
 }
 .how b {
   display: block;
 }
 .ab h4 {
-  font-size: 17px;
-}
-.ab .pr + h4 {
-  margin-top: 22px;
+  font-size: 16px;
 }
 .ab h4 + .stack {
   margin-top: 8px;
@@ -86,7 +83,7 @@
   display: grid;
   grid-template-columns: 2.4em minmax(0, 1fr);
   gap: 8px;
-  font-size: 15px;
+  font-size: 14px;
   align-items: start;
 }
 .pr li i {
@@ -102,8 +99,24 @@
   border-radius: 8px;
   color: #111;
 }
-.pr li strong {
+.pr li strong,
+.pr .roles,
+.pr .desc {
   display: block;
+}
+.pr .desc {
+  margin-top: 2px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--mute);
+}
+.ab .also {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.ab .also + h4 {
+  margin-top: 22px;
 }
 @media (max-width: 960px) {
   .ab {

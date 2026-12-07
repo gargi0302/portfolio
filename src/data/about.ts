@@ -8,7 +8,7 @@ export const aboutPage: PageHeader = {
 
 export const photo = {
   /** Being added. Put the image in /public and set e.g. '/gargi.jpg'. */
-  src: null as string | null,
+  src: '/gargi.jpg' as string | null,
   alt: 'Gargi Joshi',
   placeholder: 'Your photo goes here',
   caption: "that's me, Gargi",
@@ -36,17 +36,31 @@ export const lookingFor = {
   title: "What I'm looking for",
   priorities: [
     {
-      title: 'AI, GenAI and automation',
-      text: 'LLM applications, AI workflow automation, Python AI tools',
+      title: 'Product Management',
+      roles: 'Product Management Intern, Associate Product Manager Intern',
+      text: 'Understanding what users need, deciding what to build and making it simple to use.',
       tone: 'y',
     },
     {
-      title: 'Product and product engineering',
-      text: 'Technical product work, feature development, user workflows',
+      title: 'AI Product',
+      roles: 'AI Product Intern, Technical Product Management Intern, GenAI Product Intern',
+      text: 'Product thinking for AI features, from finding the problem to shipping the solution.',
       tone: 'p',
     },
-    { title: 'Software development', text: 'Full-stack, backend, Python and JavaScript', tone: 'g' },
-  ] satisfies { title: string; text: string; tone: Tone }[],
+    {
+      title: 'AI Automation & Applied AI',
+      roles: 'AI Automation Intern, Applied AI Intern, Generative AI Intern',
+      text: 'Finding where AI can make real work simpler, and building the tools that do it.',
+      tone: 'g',
+    },
+    {
+      title: 'Technical product & software',
+      roles: 'Technical Product Intern, Product Engineering Intern, Software Development Intern',
+      text: 'Working close to the code, from APIs and architecture to full-stack features.',
+      tone: 'b',
+    },
+  ] satisfies { title: string; roles: string; text: string; tone: Tone }[],
+  alsoOpen: 'Also open to: Solutions Engineering Intern',
 };
 
 export const drawnTo = {

@@ -1,6 +1,7 @@
 import { lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './Layout';
+import { hideLoader } from './loader';
 import Home from './pages/Home';
 
 // Home paints first, so it ships in the main bundle; every other page is lazy.
@@ -34,6 +35,8 @@ function usePrefetchPages() {
 
 export default function App() {
   usePrefetchPages();
+  // The app has mounted: let the loading screen fade out.
+  useEffect(hideLoader, []);
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Routes>

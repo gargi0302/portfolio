@@ -80,6 +80,12 @@ Routes: `/`, `/projects`, `/projects/:slug`, `/experience`, `/about`, `/educatio
 redirect to `/`. The avatar's position is kept in memory (`room/walkerStore.ts`), so it stays where it was
 when you come back to the room.
 
+### Loading screen
+
+The loading screen is plain HTML and CSS at the top of `index.html`, so it appears before any JavaScript
+loads. `src/loader.ts` fades it out once the app has mounted and the fonts are ready, after at least 0.9
+seconds. Change its text in `index.html` and the minimum time in `src/loader.ts`.
+
 ## Checks
 
 These need the preview server running (`npm run build && npm run preview`):

@@ -21,14 +21,17 @@ export default function Home() {
       <Window label={roomCopy.windowLabel} className="room">
         <div className="grid">
           <div className="stage" ref={stageRef} tabIndex={0} role="group" aria-label={roomCopy.stageLabel}>
-            <Room
-              near={near}
-              onOpen={open}
-              onBook={openBook}
-              hotspotRefs={hotspotRefs}
-              avatarRef={avatarRef}
-              avatarFaceRef={avatarFaceRef}
-            />
+            {/* The drawing gets its own box so the key hints below never cover it. */}
+            <div className="scene">
+              <Room
+                near={near}
+                onOpen={open}
+                onBook={openBook}
+                hotspotRefs={hotspotRefs}
+                avatarRef={avatarRef}
+                avatarFaceRef={avatarFaceRef}
+              />
+            </div>
             <RoomTags hotspotRefs={hotspotRefs} near={near} onOpen={open} />
             <div className="keys" aria-hidden="true">
               <span className="dsk">

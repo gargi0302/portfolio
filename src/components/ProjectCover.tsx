@@ -19,9 +19,12 @@ export function ProjectCover({ name, cover, links }: Props) {
       {cover.sticker && <Sticker {...cover.sticker} />}
       <div>
         <h1>{name}</h1>
+        {cover.kicker && <p className="kick">{cover.kicker}</p>}
+        {cover.subline && <p className="sub">{cover.subline}</p>}
         <p className="tl">{cover.tagline}</p>
       </div>
       <div>
+        {cover.summary && <p className="sum">{cover.summary}</p>}
         <ChipStack items={cover.stack} />
         <p className="lk">
           {cover.note}

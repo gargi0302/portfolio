@@ -37,7 +37,9 @@ All copy lives in `src/data`. Pages only render it, so you never need to touch a
 Each published project in `projects.ts` has a `study` with `problem`, `built`, optional `flow` (numbered
 steps), `highlights` (bullets), `figures`, `modules`, `decisions` and `next`, plus one `aside` for the
 right-hand column. The aside has five kinds: `architecture`, `sample`, `pipeline`, `lanes` and `formulas`.
-Leave out any optional section and it won't render. Order in the `projects` array is the order on the shelf
+Leave out any optional section and it won't render. Luma instead uses `layout: 'story'` (`StoryStudy` in
+`projects.ts`, rendered by `src/pages/StoryStudy.tsx`): apps it replaces, the custom tracker spotlight,
+pillars, figures, modules, the notifications band and "Under the hood". Order in the `projects` array is the order on the shelf
 and in the Prev / Next pager, which wraps around.
 
 To publish Attribiq, change its entry from `status: 'draft'` to `status: 'published'` and give it a `card`,

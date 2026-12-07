@@ -12,6 +12,8 @@ import {
   type ProjectSlug,
 } from '../data/projects';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { Architecture, Decisions, Figures } from './CaseParts';
+import { StoryStudy } from './StoryStudy';
 import './ProjectPage.css';
 
 const S = projectsPage.sections;
@@ -19,28 +21,7 @@ const S = projectsPage.sections;
 function Aside({ aside }: { aside: CaseAside }) {
   switch (aside.kind) {
     case 'architecture':
-      return (
-        <div className="arch" role="group" aria-label={aside.label}>
-          <div className="n">
-            <b>{aside.top.title}</b>
-            <span>{aside.top.text}</span>
-          </div>
-          <div className="ar">{aside.link}</div>
-          <div className="n">
-            <b>{aside.middle.title}</b>
-            <span>{aside.middle.text}</span>
-          </div>
-          <div className="ar">{aside.fan}</div>
-          <div className="row">
-            {aside.row.map((n) => (
-              <div key={n.title} className={n.hot ? 'n hot' : 'n'}>
-                <b>{n.title}</b>
-                <span>{n.text}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      );
+      return <Architecture aside={aside} />;
     case 'sample':
       return (
         <div>
@@ -166,16 +147,7 @@ function Study({ study }: { study: CaseStudy }) {
         </div>
         <Aside aside={study.aside} />
       </div>
-      {study.figures && (
-        <div className="figs">
-          {study.figures.map((f) => (
-            <div key={f.value} style={{ background: toneBg(f.tone) }}>
-              <b>{f.value}</b>
-              <span>{f.text}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      {study.figures && <Figures figures={study.figures} />}
       {study.modules && (
         <div className="mods">
           {study.modules.map((m) => (
@@ -186,16 +158,7 @@ function Study({ study }: { study: CaseStudy }) {
           ))}
         </div>
       )}
-      {study.decisions && (
-        <ul className="dec">
-          {study.decisions.map((d) => (
-            <li key={d.title}>
-              <b>{d.title}</b>
-              {d.text}
-            </li>
-          ))}
-        </ul>
-      )}
+      {study.decisions && <Decisions decisions={study.decisions} />}
       {study.next && (
         <div className="next">
           <b>{S.next}</b>
@@ -226,7 +189,7 @@ function Page({ slug }: { slug: ProjectSlug }) {
       ) : (
         <Window as="article" label={p.windowLabel}>
           <ProjectCover name={p.name} cover={p.cover} links={p.links} />
-          <Study study={p.study} />
+          {p.study.layout === 'story' ? <StoryStudy study={p.study} /> : <Study study={p.study} />}
         </Window>
       )}
       <Pager slug={p.slug} />

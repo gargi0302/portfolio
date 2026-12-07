@@ -17,6 +17,28 @@
   font-weight: 600;
   margin-top: 10px;
 }
+.cover .kick {
+  font:
+    400 clamp(34px, 4.6vw, 60px) / 0.95 Anton,
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  color: var(--y);
+  margin-top: 12px;
+}
+.cover .sub {
+  font-size: clamp(16px, 1.6vw, 19px);
+  margin-top: 12px;
+}
+.cover .kick + .sub + .tl {
+  margin-top: 4px;
+  color: #a9a9b6;
+}
+.cover .sum {
+  font-size: clamp(15px, 1.4vw, 17px);
+  max-width: 52ch;
+  margin-bottom: 16px;
+}
 .cover .chip {
   border-color: #3b3b44;
   color: #e6e6ea;
@@ -40,6 +62,12 @@
 }
 .cover.lite .lk {
   color: #333;
+}
+/* Leave room for the corner sticker above the summary. */
+@media (min-width: 821px) {
+  .cover > .stk ~ div .sum {
+    margin-top: 28px;
+  }
 }
 @media (max-width: 820px) {
   .cover {

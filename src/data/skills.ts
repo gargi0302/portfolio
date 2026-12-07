@@ -10,11 +10,14 @@ export const builtWith: { skill: string; where: string }[] = [
   { skill: 'Python, Flask', where: 'NutriTrack' },
   { skill: 'MongoDB', where: 'Luma, MinuteFlow, BioScan+' },
   { skill: 'SQLite', where: 'NutriTrack' },
-  { skill: 'Tailwind CSS', where: 'MinuteFlow' },
+  { skill: 'Tailwind CSS', where: 'MinuteFlow, Luma' },
   { skill: 'Vite, PWA, push', where: 'Luma' },
   { skill: 'JWT authentication', where: 'MinuteFlow' },
   { skill: 'Groq API', where: 'MinuteFlow: structured extraction from transcripts' },
-  { skill: 'OpenAI API, NLP', where: 'BioScan+: medical report analysis' },
+  {
+    skill: 'OpenAI API, NLP',
+    where: 'Luma: AI shortcuts and prompt-built trackers. BioScan+: report analysis',
+  },
   { skill: 'RAG semantic search', where: 'Luma: search across tracker entries' },
   { skill: 'EJS', where: 'Server-rendered templates' },
 ];

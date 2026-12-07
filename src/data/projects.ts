@@ -17,7 +17,13 @@ export interface ProjectCover {
   /** 'dark' = near-black cover; otherwise a sticker colour. */
   tone: 'dark' | Tone;
   sticker?: StickerSpec;
+  /** Big yellow line under the name (Luma). */
+  kicker?: string;
+  /** Plain line under the kicker (Luma). */
+  subline?: string;
   tagline: string;
+  /** Paragraph above the stack chips (Luma). */
+  summary?: string;
   stack: string[];
   /** Small line under the stack chips (category, and what's still being added). */
   note: string;
@@ -31,7 +37,7 @@ export interface FlowSpec {
 
 export interface ArchNode {
   title: string;
-  text: string;
+  text?: string;
   /** Highlighted in yellow. */
   hot?: boolean;
 }
@@ -62,7 +68,10 @@ export type CaseAside =
   | { kind: 'lanes'; heading: string; lanes: { who: string; steps: string[] }[]; note: string }
   | { kind: 'formulas'; blocks: { heading: string; lines: string[] }[]; note: string };
 
+export type ArchitectureAside = Extract<CaseAside, { kind: 'architecture' }>;
+
 export interface CaseStudy {
+  layout?: undefined;
   problem: string;
   built: string;
   /** Numbered steps under "What I built". */
@@ -74,6 +83,51 @@ export interface CaseStudy {
   modules?: { title: string; text: string }[];
   decisions?: { title: string; text: string }[];
   next?: string[];
+}
+
+/** The small white card at the bottom of a pillar. Example content is always labelled. */
+export type PillarMini =
+  | { kind: 'roadmap'; label: string; goal: string; levels: string[] }
+  | { kind: 'pills'; label: string; items: string[] }
+  | {
+      kind: 'capture';
+      label: string;
+      example: string;
+      draft: string[];
+      confirm: string;
+      more: string[];
+    };
+
+/** The story-style case study (Luma). Sections render in this order. */
+export interface StoryStudy {
+  layout: 'story';
+  apps: {
+    title: string;
+    /** Accessible name for the crossed-out stickers. */
+    replacedLabel: string;
+    replaced: string[];
+    windowLabel: string;
+    /** Accessible name for the module tiles. */
+    tilesLabel: string;
+    tiles: { name: string; sticker?: string }[];
+  };
+  spotlight: {
+    title: string;
+    intro: string;
+    figure: { value: string; text: string };
+    byHand: { title: string; groups: { name: string; fields: string[] }[] };
+    or: string;
+    byPrompt: { title: string; label: string; prompt: string };
+    result: { title: string; fields: string[]; note: string };
+    everyTitle: string;
+    every: string[];
+    note: string;
+  };
+  pillars: { title: string; tone: Tone; text: string; mini: PillarMini }[];
+  figures: { value: string; text: string; tone: Tone }[];
+  modules: { title: string; items: { title: string; text: string }[] };
+  band: { title: string; text: string; chips: string[] };
+  hood: { title: string; decisions: { title: string; text: string }[]; architecture: ArchitectureAside };
 }
 
 /** Links that will be filled in later. null shows nothing extra. */
@@ -96,7 +150,7 @@ export interface PublishedProject extends ProjectBase {
   status: 'published';
   card: ProjectCard;
   cover: ProjectCover;
-  study: CaseStudy;
+  study: CaseStudy | StoryStudy;
 }
 
 export interface DraftProject extends ProjectBase {
@@ -128,113 +182,247 @@ export const projects: Project[] = [
     links: pending,
     screenshots: [],
     card: {
-      tagline: 'Grow with intention.',
+      tagline: 'Your Life OS.',
       blurb:
-        'A connected life-tracking app with a 31-field-type tracker builder, AI drafts you confirm, and RAG search.',
-      chips: ['React', 'Express', 'MongoDB', 'RAG', 'PWA'],
+        'One workspace for planning, habits, fitness, money, learning and content, with a custom tracker builder (31 field types) and AI shortcuts.',
+      chips: ['React', 'Express', 'MongoDB', 'OpenAI API', 'Custom trackers'],
       wide: true,
       cta: 'Open case study →',
     },
     cover: {
       tone: 'dark',
       sticker: { label: 'Flagship', tone: 'y', rotate: 4 },
+      kicker: 'Your Life OS.',
+      subline: 'A personal operating system for everyday life.',
       tagline: 'Grow with intention.',
+      summary:
+        "Stop juggling a to-do app, a calorie app, a Pomodoro timer and a habit tracker. Luma puts your whole life in one place: plan where you're going, track everything on the way, build your own trackers, and let AI handle the busywork.",
       stack: [
         'React',
         'Vite',
+        'Node.js',
         'Express.js',
         'MongoDB',
-        'RAG semantic search',
-        'AI integrations',
+        'Tailwind CSS',
+        'OpenAI API',
+        'Semantic search (RAG)',
         'PWA',
         'Vercel',
         'Render',
       ],
-      note: 'Personal life management, productivity and AI. GitHub, live demo and screenshots being added.',
+      note: 'GitHub link coming soon.',
     },
     study: {
-      problem:
-        "Life gets tracked in separate apps: one for tasks, another for habits, workouts, money, study and meals. Nothing connects, so there's no single place to plan your week, see your progress and reflect on it.",
-      built:
-        'Luma is one connected web app for planning, tracking, learning and content creation, built around consistent tracking, planning and reflection. A customisable dashboard pulls it together with streaks, active goals, a weekly review and 30-day analytics across habits, spending and study.',
-      flow: {
-        label: 'How logging works in Luma',
-        steps: [
-          'Log with one tap, or describe it in plain words',
-          'AI turns it into a draft entry',
-          'You review and confirm',
-          'Dashboard, streaks and weekly review update',
+      layout: 'story',
+      apps: {
+        title: 'Eight apps… one Life OS',
+        replacedLabel: 'Apps Luma replaces',
+        replaced: [
+          'To-do list',
+          'Calorie counter',
+          'Pomodoro timer',
+          'Habit tracker',
+          'Expense app',
+          'Workout log',
+          'Journal',
+          'Goal planner',
+        ],
+        windowLabel: 'luma',
+        tilesLabel: 'Modules in Luma',
+        tiles: [
+          { name: 'Dashboard' },
+          { name: 'Goals & roadmaps' },
+          { name: 'Time blocks' },
+          { name: 'To-dos' },
+          { name: 'Calendar' },
+          { name: 'Habits' },
+          { name: 'Custom trackers', sticker: 'build your own' },
+          { name: 'Nutrition & meals' },
+          { name: 'Workouts' },
+          { name: 'Expenses' },
+          { name: 'Study & focus' },
+          { name: 'LeetCode' },
+          { name: 'Content planner' },
+          { name: 'Brain dump' },
+          { name: 'Cycle (private)' },
         ],
       },
-      aside: {
-        kind: 'architecture',
-        label: 'Luma architecture',
-        top: {
-          title: 'React + Vite client',
-          text: 'Installable PWA with an offline app shell, deployed on Vercel',
+      spotlight: {
+        title: 'Build any tracker you want',
+        intro:
+          "Luma doesn't box you into its built-in categories. If the tracker you need doesn't exist, you make it, by adding fields yourself or by describing it in a prompt. AI drafts it, you review it, then save.",
+        figure: { value: '31', text: 'field types' },
+        byHand: {
+          title: 'By hand',
+          groups: [
+            { name: 'Basics', fields: ['Text', 'Number', 'Currency', 'Percentage'] },
+            { name: 'Time & progress', fields: ['Duration', 'Progress', 'Rating', 'Yes/No', 'Date & time'] },
+            { name: 'Choices', fields: ['Dropdown', 'Tags'] },
+            { name: 'Contact', fields: ['Email', 'Phone', 'Website', 'Location'] },
+            { name: 'Fun', fields: ['Colour', 'Emoji'] },
+            { name: 'Rich', fields: ['Markdown', 'Auto-number'] },
+            { name: 'Power', fields: ['Formulas', 'Relations', 'Lookups', 'Rollups'] },
+          ],
         },
-        link: '↕ REST API and push notifications',
-        middle: {
-          title: 'Express API on Render',
-          text: 'Rate limits on sign-in and AI features, owner-only admin panel with audit logs',
+        or: 'or',
+        byPrompt: {
+          title: 'By prompt',
+          label: 'Example prompt',
+          prompt: 'Track the books I read: title, author, pages, rating',
         },
-        fan: '↙ ↓ ↘',
-        row: [
-          { title: 'MongoDB', text: 'Users, modules, trackers, social graph' },
-          { title: 'AI layer', text: 'Drafts only, saved after you confirm', hot: true },
-          { title: 'Search service', text: 'Separate RAG semantic search over tracker entries' },
+        result: {
+          title: 'Your tracker',
+          fields: ['Title · Text', 'Author · Text', 'Pages · Number', 'Rating · Rating'],
+          note: 'Review the AI draft, then save.',
+        },
+        everyTitle: 'Every tracker gets',
+        every: [
+          '6 views (list, table, board, journal, cards, compact)',
+          'Saved filtered views',
+          'Search across trackers',
+          'Charts & custom widgets',
+          'CSV import & export',
+          'Bulk editing',
+          'Archive & restore',
+          'Automations from field values',
+          'Pin & hide',
+          'Share templates with friends',
         ],
+        note: 'Under the hood: user-defined fields drive the data model, the forms and the views.',
       },
+      pillars: [
+        {
+          title: 'Plan your life',
+          tone: 'y',
+          text: 'Turn a big goal into a roadmap: milestones, sub-steps, weekly actions and monthly targets. Then plan the day with time blocks, to-dos, an urgent/important matrix and a calendar.',
+          mini: {
+            kind: 'roadmap',
+            label: 'Example roadmap',
+            goal: 'Run a half marathon',
+            levels: ['Milestones', 'Sub-steps', 'Weekly actions', 'Monthly targets'],
+          },
+        },
+        {
+          title: 'Track everyday life',
+          tone: 'p',
+          text: 'Habits and streaks, nutrition and macros, meal plans with recipes and shopping lists, workouts, expenses and income, study sessions, LeetCode and private cycle tracking, all built in.',
+          mini: {
+            kind: 'pills',
+            label: 'All built in',
+            items: [
+              'Habits',
+              'Nutrition',
+              'Meal plans',
+              'Workouts',
+              'Expenses',
+              'Study',
+              'LeetCode',
+              'Cycle (private)',
+            ],
+          },
+        },
+        {
+          title: 'AI shortcuts',
+          tone: 'g',
+          text: "Type it like you'd text a friend and Luma drafts the entry. AI also drafts goal roadmaps, meal and workout plans, content ideas and new trackers, and gives spending insights. Powered by the OpenAI API.",
+          mini: {
+            kind: 'capture',
+            label: 'Examples. AI drafts, you confirm.',
+            example: 'Spent ₹250 on lunch.',
+            draft: ['Expense', '₹250', 'Lunch'],
+            confirm: 'Confirm',
+            more: ['Add a meeting tomorrow at 3 PM', 'I completed a 45-minute workout'],
+          },
+        },
+      ],
       figures: [
-        { value: '31', text: 'field types in the custom tracker builder', tone: 'y' },
-        { value: '6', text: 'views per tracker: list, table, board, journal, card, compact', tone: 'p' },
-        { value: '14', text: 'achievement badges, plus XP, levels and a friend leaderboard', tone: 'g' },
-        { value: '12', text: 'ambient environments with sound in the focus timer', tone: 'b' },
+        { value: '31', text: 'field types', tone: 'y' },
+        { value: '6', text: 'tracker views', tone: 'p' },
+        { value: '14', text: 'achievement badges', tone: 'g' },
+        { value: '12', text: 'ambient focus scenes', tone: 'b' },
+        { value: '11', text: 'currencies (INR default)', tone: 'o' },
       ],
-      modules: [
-        {
-          title: 'Plan',
-          text: 'Time-block schedule, dated to-dos with a drag-and-drop urgent/important matrix, calendar with repeats and reminders, goals with milestones and AI roadmaps, a private brain-dump diary.',
+      modules: {
+        title: 'Everything inside',
+        items: [
+          {
+            title: 'Plan',
+            text: 'Goals with roadmaps and milestones, time blocks with streaks, dated to-dos you can carry forward, calendar with recurring events and push reminders.',
+          },
+          {
+            title: 'Track',
+            text: 'Habits with 7-day progress, nutrition and macro targets, recipes and shopping lists, strength and cardio workouts, expenses with recurring and one-tap repeat entries.',
+          },
+          {
+            title: 'Learn and focus',
+            text: 'Study sessions by subject, Pomodoro, stopwatch and countdown with a flip clock, picture-in-picture mini player and live session sharing, a LeetCode catalogue.',
+          },
+          {
+            title: 'Reflect',
+            text: 'A private brain-dump diary with page-flip design, weekly reviews and 30-day analytics.',
+          },
+          {
+            title: 'Create',
+            text: 'Content planner from Idea → Scripting → Filming → Editing → Scheduled → Published, on a board, calendar or list.',
+          },
+          {
+            title: 'Together',
+            text: 'Friends by email, selective sharing, XP and levels, streak recovery, a friend leaderboard.',
+          },
+        ],
+      },
+      band: {
+        title: 'Built to be returned to',
+        text: 'Notifications that nudge without nagging.',
+        chips: [
+          'Push on mobile and desktop',
+          '9 AM ready-to-log reminder',
+          '9 PM daily digest',
+          'Streak-saving reminders',
+          'Sunday progress nudge',
+          'Monday weekly recap',
+          'Monthly recap',
+          'In-app inbox',
+        ],
+      },
+      hood: {
+        title: 'Under the hood',
+        decisions: [
+          { title: 'AI writes drafts, never records', text: "Every AI output waits for the user's review." },
+          {
+            title: 'A custom tracker engine',
+            text: 'User-defined fields drive a flexible data model, plus configurable forms and views.',
+          },
+          {
+            title: 'Search as its own service',
+            text: 'A separate semantic-search (RAG) service lets people search tracker entries in plain language.',
+          },
+          {
+            title: 'Many modules, still personal',
+            text: 'An onboarding quiz picks your modules, and the sidebar and dashboard can be reordered and hidden.',
+          },
+          {
+            title: 'Guard rails',
+            text: 'Rate limits on sign-in and AI, plus an owner-only admin panel with audit logs.',
+          },
+        ],
+        architecture: {
+          kind: 'architecture',
+          label: 'Luma architecture',
+          top: {
+            title: 'Client',
+            text: 'React + Vite + Tailwind, installable PWA with offline app shell, on Vercel',
+          },
+          link: '↕ REST API and push notifications',
+          middle: { title: 'API', text: 'Express on Render' },
+          fan: '↙ ↓ ↘',
+          row: [
+            { title: 'MongoDB' },
+            { title: 'OpenAI API', hot: true },
+            { title: 'Semantic search service' },
+          ],
         },
-        {
-          title: 'Track',
-          text: 'Habits and streaks, nutrition with macro goals, meal planning with shopping lists, workouts, expenses across 11 currencies, optional private cycle tracking.',
-        },
-        {
-          title: 'Custom trackers',
-          text: 'Formulas, relations, lookups and rollups between entries, saved filtered views, charts and widgets, CSV import and export, bulk edit and automations.',
-        },
-        {
-          title: 'Learn',
-          text: 'Study sessions by subject with scores and notes, Pomodoro and flip-clock focus timer with a picture-in-picture mini player, a LeetCode progress catalogue.',
-        },
-        {
-          title: 'Create and share',
-          text: 'Content planner from idea to published on a Kanban board, friends, selective sharing of individual items, live study sessions.',
-        },
-        {
-          title: 'AI',
-          text: 'A companion that chats using your last 30 days of activity, unlocked at level five. Quick Capture turns plain language into expenses, tasks, events or workouts.',
-        },
-      ],
-      decisions: [
-        {
-          title: 'AI writes drafts, never records',
-          text: 'Every AI output, from Quick Capture to goal roadmaps and meal plans, waits for the user to review it. Nothing is saved without confirmation.',
-        },
-        {
-          title: 'Search as its own service',
-          text: 'Semantic search over tracker entries runs as a separate RAG service, apart from the main Express API.',
-        },
-        {
-          title: 'A tracker builder instead of more modules',
-          text: "31 field types and relations let people model anything Luma doesn't ship as a module, without new code.",
-        },
-        {
-          title: 'Built to be returned to',
-          text: "Push notifications, streak-saving reminders, weekly highlights and a streak unfreeze after one missed day, so a single slip doesn't erase progress.",
-        },
-      ],
+      },
     },
   },
   {

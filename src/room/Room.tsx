@@ -309,6 +309,13 @@ const BOOK_TARGETS: { slug: ProjectSlug; faces: Face[]; label: string }[] = [
 
 /* ---------- the room ---------- */
 
+/**
+ * The drawing spans x 23.5–833.4, y 2.4–803.2 in room coordinates. The viewBox
+ * adds the same 28-unit margin on every side so the room sits centred in its box.
+ * Keep .scene's aspect-ratio in Room.css in step with the width/height here.
+ */
+const VIEWBOX = '-4.5 -25.6 866 857';
+
 export interface RoomProps {
   /** Object the avatar is standing at, or -1. */
   near: number;
@@ -342,7 +349,7 @@ export const Room = memo(function Room({
     setFocusBook(e.currentTarget.matches(':focus-visible') ? slug : null);
 
   return (
-    <svg viewBox="0 0 860 820" role="group" aria-label={roomCopy.roomLabel}>
+    <svg viewBox={VIEWBOX} role="group" aria-label={roomCopy.roomLabel}>
       {/* shell */}
       <Faces faces={SHELL} />
       {PLANKS.map((y) => (

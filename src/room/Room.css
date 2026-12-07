@@ -8,7 +8,7 @@
 }
 .scene {
   position: relative;
-  aspect-ratio: 860/820;
+  aspect-ratio: 866/857; /* matches the SVG viewBox */
 }
 .scene svg {
   position: absolute;
@@ -94,65 +94,7 @@
     min-height: 0;
   }
 }
-.keys {
-  align-self: flex-start;
-  margin: 0 14px 14px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  background: var(--win);
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  padding: 8px 12px;
-  box-shadow: 0 3px 0 var(--line);
-  font-size: 14px;
-  font-weight: 600;
-  max-width: calc(100% - 28px);
-}
-.keys span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-.keys .muted {
-  color: var(--mute);
-  font-weight: 500;
-}
-.k {
-  display: inline-grid;
-  place-items: center;
-  min-width: 28px;
-  height: 28px;
-  padding: 0 6px;
-  border: 1.5px solid #111;
-  border-radius: 7px;
-  background: var(--y);
-  color: #111;
-  font:
-    700 13px Inter,
-    sans-serif;
-  box-shadow: 0 2px 0 #111;
-}
-.k.go-key {
-  background: var(--o);
-}
-.keys .mob {
-  display: none;
-}
 @media (max-width: 640px) {
-  .keys {
-    margin: 0 8px 8px;
-    padding: 5px 9px;
-    font-size: 12px;
-  }
-  .keys .dsk {
-    display: none;
-  }
-  .keys .mob {
-    display: inline-flex;
-  }
   .tag {
     display: none;
   }

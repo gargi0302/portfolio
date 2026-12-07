@@ -74,7 +74,10 @@ export const roomObjects: RoomObject[] = [
 ];
 
 export const roomCopy = {
-  windowLabel: 'walk up to the section you want to explore',
+  /** Room window title, by the visitor's local time. */
+  greetings: { morning: 'good morning', afternoon: 'good afternoon', evening: 'good evening' },
+  /** Line under the name on the home panel, followed by the key hints. */
+  prompt: 'Walk up to the section you want to explore.',
   pageTitle: 'Room',
   stageLabel: 'Interactive room. Use A and D or the arrow keys to walk, E to open.',
   roomLabel:

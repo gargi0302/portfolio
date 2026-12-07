@@ -53,7 +53,7 @@ function Row({ row }: { row: ContactRow }) {
 export default function Contact() {
   useDocumentTitle('Contact');
   return (
-    <section className="view">
+    <section className="view fill">
       <Window label={contactPage.windowLabel}>
         <div className="in ct">
           <svg className="smile" viewBox="0 0 120 120" aria-hidden="true">

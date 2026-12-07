@@ -45,6 +45,8 @@ async function shoot(page, url) {
   await page.goto(url);
   await page.waitForLoadState('networkidle');
   await page.waitForSelector('.view:not([hidden])');
+  // The React app shows a loading screen first; wait until it has gone.
+  await page.waitForSelector('#loader', { state: 'detached' });
   await page.evaluate(() => document.fonts.ready);
   // Let the tag placement (rAF / ResizeObserver) settle.
   await page.waitForTimeout(150);

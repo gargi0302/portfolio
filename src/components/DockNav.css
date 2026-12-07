@@ -2,7 +2,7 @@
   position: sticky;
   top: 10px;
   z-index: 40;
-  max-width: 1240px;
+  max-width: var(--page-max);
   margin: 10px auto 20px;
   padding: 0 max(4vw, 14px);
 }

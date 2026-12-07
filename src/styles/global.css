@@ -1,4 +1,8 @@
 /* Base rules and shared primitives, copied from reference.html. */
+:root {
+  /* Page width: 1240px as designed, growing on big screens so they're not mostly margin. */
+  --page-max: clamp(1240px, 84vw, 1680px);
+}
 * {
   box-sizing: border-box;
   min-width: 0;
@@ -40,7 +44,7 @@ a {
   color: inherit;
 }
 .desk {
-  max-width: 1240px;
+  max-width: var(--page-max);
   margin: 0 auto;
   padding: 0 max(4vw, 14px) 40px;
 }
@@ -104,4 +108,40 @@ a {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ---------- full-height pages ---------- */
+/* The app is at least one screen tall: navbar on top, page fills the rest. */
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.nav,
+.desk {
+  width: 100%;
+}
+.desk {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+/* Pages marked .fill (home, contact) stretch their first window to the bottom of the screen. */
+.view.fill {
+  flex: 1 0 auto;
+  grid-template-rows: minmax(0, 1fr);
+}
+.view.fill > .win {
+  display: flex;
+  flex-direction: column;
+}
+.desk:has(> .view.fill) {
+  padding-bottom: clamp(14px, 3vh, 40px);
+}
+@media (max-width: 640px) {
+  /* Leave room for the bottom tab bar (body has 96px bottom padding). */
+  #root {
+    min-height: calc(100dvh - 96px);
+  }
 }

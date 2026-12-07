@@ -17,7 +17,7 @@ export default function Home() {
   const k = roomCopy.keys;
 
   return (
-    <section className="view">
+    <section className="view fill">
       <Window label={roomCopy.windowLabel} className="room">
         <div className="grid">
           <div className="stage" ref={stageRef} tabIndex={0} role="group" aria-label={roomCopy.stageLabel}>

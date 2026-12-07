@@ -3,9 +3,11 @@
   grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 24px 40px;
   align-items: center;
+  align-content: center;
+  flex: 1 0 auto;
 }
 .ct h1 {
-  font-size: clamp(64px, 9vw, 124px);
+  font-size: clamp(64px, min(9vw, 15vh), 160px);
   line-height: 0.88;
 }
 .ct p {
@@ -14,7 +16,7 @@
   max-width: 36ch;
 }
 .smile {
-  width: clamp(110px, 14vw, 170px);
+  width: clamp(110px, min(14vw, 20vh), 170px);
   height: auto;
 }
 .cl {
@@ -96,5 +98,42 @@
 @media (max-width: 520px) {
   .ct {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Big screens: scale everything up so the page isn't mostly empty space. */
+@media (min-width: 1480px) and (min-height: 900px) {
+  .ct {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 32px 56px;
+  }
+  .ct h1 {
+    font-size: min(9vw, 19vh);
+  }
+  .ct p {
+    font-size: 21px;
+  }
+  .smile {
+    width: min(14vw, 26vh);
+  }
+  .cl {
+    gap: 16px;
+  }
+  .cl li {
+    min-height: 70px;
+    padding: 12px 14px 12px 22px;
+    grid-template-columns: 5.6em minmax(0, 1fr) auto;
+  }
+  .cl li b,
+  .cl li a,
+  .cl li span {
+    font-size: 17px;
+  }
+  .cl li span.pend {
+    font-size: 16px;
+  }
+  .cp {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 14px;
   }
 }

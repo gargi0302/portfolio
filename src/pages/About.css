@@ -55,7 +55,10 @@
   font-size: 16px;
   margin-top: clamp(18px, 3vh, 30px);
 }
-.ab .btn {
+.ab-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
   margin-top: clamp(16px, 3vh, 28px);
 }
 .pr {

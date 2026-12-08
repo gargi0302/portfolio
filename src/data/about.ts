@@ -47,3 +47,11 @@ export const lookingFor = {
 };
 
 export const aboutCta = "Let's talk →";
+
+/** Résumé button next to "Let's talk". The PDF lives in /public; replace the file to update it. */
+export const resume = {
+  href: '/Gargi_Joshi_Resume.pdf',
+  label: 'Résumé (PDF)',
+  /** Read by screen readers only, since the link opens a new tab. */
+  newTab: '(opens in a new tab)',
+};

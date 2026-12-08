@@ -1,7 +1,7 @@
 import { Button } from '../components/Button';
 import { Window } from '../components/Window';
 import { toneBg } from '../components/style';
-import { aboutCta, aboutPage, lead, lookingFor, photo } from '../data/about';
+import { aboutCta, aboutPage, lead, lookingFor, photo, resume } from '../data/about';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import './About.css';
 
@@ -38,9 +38,22 @@ export default function About() {
                 </li>
               ))}
             </ol>
-            <Button to="/contact" tone="o">
-              {aboutCta}
-            </Button>
+            <div className="ab-cta">
+              <Button to="/contact" tone="o">
+                {aboutCta}
+              </Button>
+              <a
+                className="btn"
+                href={resume.href}
+                target="_blank"
+                rel="noopener"
+                style={{ background: toneBg('y') }}
+              >
+                {resume.label}
+                <span aria-hidden="true">↗</span>
+                <span className="sr-only">{resume.newTab}</span>
+              </a>
+            </div>
           </div>
         </div>
       </Window>

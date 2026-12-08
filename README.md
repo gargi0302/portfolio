@@ -51,7 +51,6 @@ These are wired up and waiting for a value:
 
 - **Résumé**: put the PDF at `public/resume.pdf` and set `resume: '/resume.pdf'` in `profile.ts`. A Résumé
   row appears on Contact.
-- **GitHub profile**: set `github` in `profile.ts`. The GitHub row turns into a link with a Copy button.
 - **Project links**: set `links.github` / `links.demo` on a project. They show next to the cover note. Also
   update the cover `note` text, which currently says the links are being added.
 - **Photo**: `public/gargi.jpg`, set as `photo.src` in `about.ts`. Replace the file to change it; it fills the polaroid.
@@ -64,8 +63,10 @@ not clinical advice".
 
 ## Theme
 
-Light or dark follows the visitor's system setting. To force one, add `data-theme="light"` or
-`data-theme="dark"` to `<html>` in `index.html`. All colours are tokens in `src/styles/tokens.css`.
+Light or dark follows the visitor's system setting until they press the sun/moon button in the navbar
+(`src/components/ThemeToggle.tsx`). Their choice is saved in `localStorage` under `theme` and applied by a
+small script in `index.html` before the page paints, by setting `data-theme` on `<html>`. All colours are
+tokens in `src/styles/tokens.css`.
 
 ## How it's built
 

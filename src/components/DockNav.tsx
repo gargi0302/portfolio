@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { nav, site, type NavIcon } from '../data/site';
+import { ThemeToggle } from './ThemeToggle';
 import { toneBg, vars } from './style';
 import './Button.css';
 import './DockNav.css';
@@ -59,6 +60,7 @@ export function DockNav() {
             </li>
           ))}
         </ul>
+        <ThemeToggle />
         <Link className="btn cta" to="/contact">
           {site.cta} <span aria-hidden="true">→</span>
         </Link>

@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Gargi Joshi Portfolio</title>
+    <script>
+      // Apply the visitor's saved theme before anything paints (see src/hooks/useTheme.ts).
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <!--
       Loading screen. Plain HTML/CSS so it shows before any JavaScript arrives.
       src/loader.ts fades it out once the app has mounted and the fonts are ready.

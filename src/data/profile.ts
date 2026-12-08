@@ -18,8 +18,7 @@ export const profile = {
   phone: { display: '+91 90826 72381', tel: '+919082672381', copy: '+91 9082672381' },
   location: 'Mumbai, India',
 
-  /** Being added. Set to a URL to turn the GitHub row into a link. */
-  github: null as PendingLink,
+  github: { url: 'https://github.com/gargi0302', display: 'github.com/gargi0302' },
   /** Being added. Set to '/resume.pdf' (file in /public) to add a résumé row on Contact. */
   resume: null as PendingLink,
 };
@@ -46,7 +45,6 @@ export const contactPage = {
   copied: 'Copied',
   copyFailed: 'Select to copy',
   back: '← Back to the room',
-  githubPending: 'Profile link being added',
 };
 
 export const contactRows: ContactRow[] = [
@@ -67,16 +65,14 @@ export const contactRows: ContactRow[] = [
     copy: profile.phone.copy,
   },
   { label: 'Based in', tone: 'b', text: profile.location },
-  profile.github
-    ? {
-        label: 'GitHub',
-        tone: 'white',
-        text: profile.github,
-        href: profile.github,
-        external: true,
-        copy: profile.github,
-      }
-    : { label: 'GitHub', tone: 'white', text: contactPage.githubPending, pending: true },
+  {
+    label: 'GitHub',
+    tone: 'white',
+    text: profile.github.display,
+    href: profile.github.url,
+    external: true,
+    copy: profile.github.url,
+  },
   ...(profile.resume
     ? [
         {

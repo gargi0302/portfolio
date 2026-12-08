@@ -6,6 +6,8 @@ export const site = {
   initials: 'GJ',
   role: 'product · AI · full-stack',
   cta: "Let's talk",
+  themeToDark: 'Switch to dark theme',
+  themeToLight: 'Switch to light theme',
 } as const;
 
 export type NavIcon = 'room' | 'projects' | 'experience' | 'about' | 'education';

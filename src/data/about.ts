@@ -48,6 +48,9 @@ export const lookingFor = {
 
 export const aboutCta = "Let's talk →";
 
+/** GitHub button next to the résumé. */
+export const githubButton = { label: 'GitHub' };
+
 /** Résumé button next to "Let's talk". The PDF lives in /public; replace the file to update it. */
 export const resume = {
   href: '/Gargi_Joshi_Resume.pdf',

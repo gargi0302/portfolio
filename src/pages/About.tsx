@@ -1,7 +1,8 @@
 import { Button } from '../components/Button';
 import { Window } from '../components/Window';
 import { toneBg } from '../components/style';
-import { aboutCta, aboutPage, lead, lookingFor, photo, resume } from '../data/about';
+import { aboutCta, aboutPage, githubButton, lead, lookingFor, photo, resume } from '../data/about';
+import { profile } from '../data/profile';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import './About.css';
 
@@ -50,6 +51,17 @@ export default function About() {
                 style={{ background: toneBg('y') }}
               >
                 {resume.label}
+                <span aria-hidden="true">↗</span>
+                <span className="sr-only">{resume.newTab}</span>
+              </a>
+              <a
+                className="btn"
+                href={profile.github.url}
+                target="_blank"
+                rel="noopener"
+                style={{ background: toneBg('white') }}
+              >
+                {githubButton.label}
                 <span aria-hidden="true">↗</span>
                 <span className="sr-only">{resume.newTab}</span>
               </a>

@@ -1,0 +1,33 @@
+.theme {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.theme:hover {
+  transform: rotate(-12deg);
+}
+.theme svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 640px) {
+  .theme {
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+  }
+}

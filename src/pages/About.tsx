@@ -10,7 +10,7 @@ export default function About() {
   useDocumentTitle(aboutPage.title);
   return (
     <section className="view">
-      <Window label={aboutPage.windowLabel}>
+      <Window label={aboutPage.windowLabel} className="about">
         <div className="ph">
           <h1>{aboutPage.title}</h1>
           <p>{aboutPage.intro}</p>
@@ -25,7 +25,7 @@ export default function About() {
             )}
             <p className="hand">{photo.caption}</p>
           </div>
-          <div>
+          <div className="ab-mid">
             <p className="lead">{lead}</p>
             <div className="how">
               {principles.map((p) => (
@@ -36,7 +36,7 @@ export default function About() {
               ))}
             </div>
           </div>
-          <div>
+          <div className="ab-look">
             <h4>{lookingFor.title}</h4>
             <ol className="pr">
               {lookingFor.priorities.map((p, i) => (
@@ -51,6 +51,8 @@ export default function About() {
               ))}
             </ol>
             <p className="also">{lookingFor.alsoOpen}</p>
+          </div>
+          <div className="ab-more">
             <h4>{drawnTo.title}</h4>
             <ChipStack items={drawnTo.topics} />
             <Button to="/contact" tone="o">

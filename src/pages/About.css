@@ -115,15 +115,75 @@
   font-size: 13px;
   color: var(--mute);
 }
-.ab .also + h4 {
-  margin-top: 22px;
-}
 @media (max-width: 960px) {
   .ab {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
   }
-  .ab > div:last-child {
+  .ab-look,
+  .ab-more {
     grid-column: 1/-1;
+  }
+  .ab-more {
+    margin-top: -6px;
+  }
+}
+/* Desktop: fit the whole page in one screen. "Drawn to" sits under the photo,
+   and vertical spacing follows the window height. */
+@media (min-width: 961px) {
+  .about .ph {
+    padding-top: clamp(10px, 2vh, 30px);
+    padding-bottom: clamp(6px, 1.4vh, 18px);
+  }
+  .ab {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.18fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto;
+    gap: clamp(10px, 2vh, 28px) 40px;
+  }
+  .in.ab {
+    padding-top: clamp(8px, 1.4vh, 16px);
+    padding-bottom: clamp(12px, 2.6vh, 36px);
+  }
+  .pol {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(100%, 280px, 23.5vh);
+    margin-top: 12px;
+  }
+  .ab-mid {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .ab-look {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .ab-more {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .lead {
+    font-size: clamp(16px, min(1.7vw, 2.3vh), 19px);
+  }
+  .how {
+    margin-top: clamp(12px, 2.2vh, 24px);
+    gap: clamp(6px, 1.2vh, 12px);
+  }
+  .pr {
+    margin-top: clamp(6px, 1.2vh, 12px);
+    gap: clamp(6px, 1.1vh, 10px);
+  }
+  .pr li,
+  .how div {
+    line-height: 1.45;
+  }
+  .lead {
+    line-height: 1.45;
+  }
+  .about .ph h1 {
+    font-size: clamp(56px, min(9vw, 9vh), 116px);
+  }
+  .ab .btn {
+    margin-top: clamp(12px, 2.2vh, 22px);
   }
 }
 @media (max-width: 600px) {
@@ -133,4 +193,8 @@
   .pol {
     margin-inline: auto;
   }
+}
+/* Same bottom margin as the full-screen pages, so short laptop screens don't scroll. */
+.desk:has(> .view > .about) {
+  padding-bottom: clamp(14px, 3vh, 40px);
 }

@@ -1,8 +1,7 @@
 import { Button } from '../components/Button';
-import { ChipStack } from '../components/Chip';
 import { Window } from '../components/Window';
 import { toneBg } from '../components/style';
-import { aboutCta, aboutPage, drawnTo, lead, lookingFor, photo, principles } from '../data/about';
+import { aboutCta, aboutPage, lead, lookingFor, photo } from '../data/about';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import './About.css';
 
@@ -13,7 +12,6 @@ export default function About() {
       <Window label={aboutPage.windowLabel} className="about">
         <div className="ph">
           <h1>{aboutPage.title}</h1>
-          <p>{aboutPage.intro}</p>
         </div>
         <div className="in ab">
           <div className="pol">
@@ -25,18 +23,8 @@ export default function About() {
             )}
             <p className="hand">{photo.caption}</p>
           </div>
-          <div className="ab-mid">
+          <div className="ab-main">
             <p className="lead">{lead}</p>
-            <div className="how">
-              {principles.map((p) => (
-                <div key={p.title}>
-                  <b>{p.title}</b>
-                  {p.text}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="ab-look">
             <h4>{lookingFor.title}</h4>
             <ol className="pr">
               {lookingFor.priorities.map((p, i) => (
@@ -50,11 +38,6 @@ export default function About() {
                 </li>
               ))}
             </ol>
-            <p className="also">{lookingFor.alsoOpen}</p>
-          </div>
-          <div className="ab-more">
-            <h4>{drawnTo.title}</h4>
-            <ChipStack items={drawnTo.topics} />
             <Button to="/contact" tone="o">
               {aboutCta}
             </Button>

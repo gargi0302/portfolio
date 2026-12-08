@@ -1,7 +1,7 @@
 .ab {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 28px 40px;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 28px clamp(32px, 4.5vw, 72px);
   align-items: start;
 }
 .in.ab {
@@ -49,41 +49,29 @@
 .lead {
   font-size: clamp(17px, 1.7vw, 19px);
   line-height: 1.55;
-}
-.how {
-  margin-top: 24px;
-  display: grid;
-  gap: 12px;
-}
-.how div {
-  border-left: 4px solid var(--o);
-  padding-left: 14px;
-  font-size: 14px;
-}
-.how b {
-  display: block;
+  max-width: 70ch;
 }
 .ab h4 {
   font-size: 16px;
-}
-.ab h4 + .stack {
-  margin-top: 8px;
+  margin-top: clamp(18px, 3vh, 30px);
 }
 .ab .btn {
-  margin-top: 22px;
+  margin-top: clamp(16px, 3vh, 28px);
 }
 .pr {
   list-style: none;
   padding: 0;
   margin: 12px 0 0;
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.2vh, 20px) clamp(20px, 3vw, 40px);
 }
 .pr li {
   display: grid;
   grid-template-columns: 2.4em minmax(0, 1fr);
   gap: 8px;
   font-size: 14px;
+  line-height: 1.5;
   align-items: start;
 }
 .pr li i {
@@ -110,87 +98,43 @@
   font-style: italic;
   color: var(--mute);
 }
-.ab .also {
-  margin-top: 12px;
-  font-size: 13px;
-  color: var(--mute);
+/* The photo column: a fixed polaroid width that shrinks on short screens. */
+.ab .pol {
+  width: min(280px, 30vh);
+  max-width: none;
 }
-@media (max-width: 960px) {
-  .ab {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
-  }
-  .ab-look,
-  .ab-more {
-    grid-column: 1/-1;
-  }
-  .ab-more {
-    margin-top: -6px;
-  }
-}
-/* Desktop: fit the whole page in one screen. "Drawn to" sits under the photo,
-   and vertical spacing follows the window height. */
-@media (min-width: 961px) {
+/* Desktop: fit in one screen. Header and spacing follow the window height. */
+@media (min-width: 901px) {
   .about .ph {
     padding-top: clamp(10px, 2vh, 30px);
-    padding-bottom: clamp(6px, 1.4vh, 18px);
-  }
-  .ab {
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.18fr) minmax(0, 1.1fr);
-    grid-template-rows: auto auto;
-    gap: clamp(10px, 2vh, 28px) 40px;
-  }
-  .in.ab {
-    padding-top: clamp(8px, 1.4vh, 16px);
-    padding-bottom: clamp(12px, 2.6vh, 36px);
-  }
-  .pol {
-    grid-column: 1;
-    grid-row: 1;
-    width: min(100%, 280px, 23.5vh);
-    margin-top: 12px;
-  }
-  .ab-mid {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .ab-look {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-  }
-  .ab-more {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .lead {
-    font-size: clamp(16px, min(1.7vw, 2.3vh), 19px);
-  }
-  .how {
-    margin-top: clamp(12px, 2.2vh, 24px);
-    gap: clamp(6px, 1.2vh, 12px);
-  }
-  .pr {
-    margin-top: clamp(6px, 1.2vh, 12px);
-    gap: clamp(6px, 1.1vh, 10px);
-  }
-  .pr li,
-  .how div {
-    line-height: 1.45;
-  }
-  .lead {
-    line-height: 1.45;
+    padding-bottom: clamp(4px, 1vh, 14px);
   }
   .about .ph h1 {
     font-size: clamp(56px, min(9vw, 9vh), 116px);
   }
-  .ab .btn {
-    margin-top: clamp(12px, 2.2vh, 22px);
+  .in.ab {
+    padding-top: clamp(8px, 1.4vh, 16px);
+    padding-bottom: clamp(14px, 2.8vh, 36px);
+  }
+  .ab .pol {
+    margin-top: 14px;
+  }
+  .lead {
+    font-size: clamp(16px, min(1.7vw, 2.3vh), 19px);
+    line-height: 1.5;
+  }
+}
+@media (max-width: 900px) {
+  .pr {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 600px) {
   .ab {
     grid-template-columns: minmax(0, 1fr);
   }
-  .pol {
+  .ab .pol {
+    width: min(260px, 80%);
     margin-inline: auto;
   }
 }

@@ -83,6 +83,12 @@ Routes: `/`, `/projects`, `/projects/:slug`, `/experience`, `/about`, `/educatio
 redirect to `/`. The avatar's position is kept in memory (`room/walkerStore.ts`), so it stays where it was
 when you come back to the room.
 
+### Day and night
+
+The view out of the room's window follows the visitor's clock: the sun rises at 6:00, crosses the glass and
+sets at 18:30, the sky turns orange around sunset, then the moon and stars come out and the room dims a little.
+The times and sky colours are in `src/room/skyClock.ts`; the drawing is `src/room/Sky.tsx`.
+
 ### Loading screen
 
 The loading screen is plain HTML and CSS at the top of `index.html`, so it appears before any JavaScript

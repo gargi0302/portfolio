@@ -26,6 +26,7 @@ import {
   type Stroke,
   type Vec3,
 } from './iso';
+import { RoomLight, WindowBeam, WindowSky } from './Sky';
 import './Room.css';
 
 /* ---------- drawing primitives ---------- */
@@ -87,21 +88,9 @@ const RUG: Face[] = [
     strokeWidth: 2,
     strokeDasharray: '6 6',
   }),
-  face(
-    [
-      [1.5, 0.4, 0.02],
-      [3.4, 0.4, 0.02],
-      [4.2, 3.6, 0.02],
-      [2.3, 3.6, 0.02],
-    ],
-    'var(--beam)',
-    NONE,
-  ),
 ];
-const WINDOW: Face[] = [
-  wallR(1.1, 3.1, 2.2, 4.6, 'var(--paper)'),
-  wallR(1.22, 2.98, 2.32, 4.48, 'var(--sky)', NONE),
-];
+const WINDOW_FRAME = wallR(1.1, 3.1, 2.2, 4.6, 'var(--paper)');
+const GLASS = wallR(1.22, 2.98, 2.32, 4.48, 'none', NONE);
 const SILL = box(1, 0, 2.1, 2.2, 0.3, 0.1, 'var(--paper)');
 
 const PANEL: Stroke = { stroke: '#111', strokeOpacity: 0.25, strokeWidth: 2.5 };
@@ -363,10 +352,11 @@ export const Room = memo(function Room({
         />
       ))}
       <Faces faces={RUG} />
+      <WindowBeam />
 
-      {/* window */}
-      <Faces faces={WINDOW} />
-      <Dot at={[2.55, 0.03, 4.0]} r={13} fill="#ffd84d" />
+      {/* window: the sky follows the visitor's local time (Sky.tsx) */}
+      <Faces faces={[WINDOW_FRAME]} />
+      <WindowSky glass={GLASS} />
       <Line a={[2.1, 0.03, 2.32]} b={[2.1, 0.03, 4.48]} stroke="var(--paper)" strokeWidth={5} />
       <Line a={[1.22, 0.03, 3.4]} b={[2.98, 0.03, 3.4]} stroke="var(--paper)" strokeWidth={5} />
       <Faces faces={SILL} />
@@ -504,6 +494,8 @@ export const Room = memo(function Room({
         stroke="#141414"
         strokeOpacity=".4"
       />
+
+      <RoomLight outline={SHELL} />
 
       {/* hotspots (decorative duplicates of the tags) */}
       {HOTSPOTS.map((h, i) => {

@@ -23,8 +23,6 @@
   --wood2: light-dark(#7d4f33, #3f281b);
   --cork: light-dark(#d9a66d, #7a5537);
   --screen: light-dark(#f5f6ff, #1a1d45);
-  --sky: light-dark(#fff1bf, #0b0d26);
-  --beam: light-dark(rgba(255, 255, 255, 0.35), rgba(160, 170, 255, 0.08));
   --stage: light-dark(#f7f6fb, #18181e);
 }
 :root[data-theme='light'] {

@@ -28,7 +28,7 @@ All copy lives in `src/data`. Pages only render it, so you never need to touch a
 | `src/data/projects.ts`   | The six projects, in shelf and pager order: card, cover, case study sections, links               |
 | `src/data/experience.ts` | Experience page header and the internship cards                                                   |
 | `src/data/skills.ts`     | The "Built with" table and coursework chips                                                       |
-| `src/data/education.ts`  | Degree, SGPA list, BloomBox, academics                                                            |
+| `src/data/education.ts`  | Degree, SGPA list, BloomBox, academics, certifications                                            |
 | `src/data/about.ts`      | About page: photo, intro paragraph, what I'm looking for                                          |
 | `src/data/site.ts`       | Logo text, dock items, room objects and tags, room window label and key hints                     |
 

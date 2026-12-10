@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Window } from '../components/Window';
-import { academics, bloombox, degree, educationPage } from '../data/education';
+import { toneBg } from '../components/style';
+import { academics, bloombox, certifications, degree, educationPage } from '../data/education';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import './Education.css';
 
@@ -59,6 +60,28 @@ export default function Education() {
               ))}
             </ul>
           </div>
+          <section className="certs">
+            <h2>{certifications.title}</h2>
+            <ul>
+              {certifications.items.map((c) => (
+                <li key={c.verify} style={{ borderTopColor: toneBg(c.tone) }}>
+                  <p className="by">{c.issuer}</p>
+                  <h3>{c.name}</h3>
+                  <p className="meta">
+                    {certifications.platform} · {c.date}
+                  </p>
+                  <a href={c.verify} target="_blank" rel="noopener">
+                    {certifications.verifyLabel}
+                    <span aria-hidden="true"> ↗</span>
+                    <span className="sr-only">
+                      {' '}
+                      {c.name} {certifications.newTab}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </Window>
     </section>

@@ -1,4 +1,4 @@
-import type { PageHeader } from './types';
+import type { PageHeader, Tone } from './types';
 
 export const educationPage: PageHeader = {
   windowLabel: 'pinboard / education',
@@ -28,5 +28,73 @@ export const academics = {
   bullets: [
     'Major project carried out under faculty guidance',
     'Strong results in Operating Systems and Cloud Computing',
+  ],
+};
+
+export interface Certification {
+  /** Full course name, as printed on the certificate. */
+  name: string;
+  /** Who authorised the course. */
+  issuer: string;
+  date: string;
+  /** Coursera's public verification page. */
+  verify: string;
+  tone: Tone;
+}
+
+export const certifications: {
+  title: string;
+  platform: string;
+  verifyLabel: string;
+  newTab: string;
+  items: Certification[];
+} = {
+  title: 'Certifications',
+  platform: 'Coursera',
+  verifyLabel: 'Verify',
+  newTab: '(opens in a new tab)',
+  items: [
+    {
+      name: 'Supervised Machine Learning: Regression and Classification',
+      issuer: 'DeepLearning.AI and Stanford Online',
+      date: 'Nov 2026',
+      verify: 'https://coursera.org/verify/UNX3MM696GOV',
+      tone: 'y',
+    },
+    {
+      name: 'Introduction to Generative AI for Software Development',
+      issuer: 'DeepLearning.AI',
+      date: 'Nov 2026',
+      verify: 'https://coursera.org/verify/5RWLOU8T46X5',
+      tone: 'p',
+    },
+    {
+      name: 'Data Analysis and Visualization with Power BI',
+      issuer: 'Microsoft',
+      date: 'Nov 2026',
+      verify: 'https://coursera.org/verify/8UABY7UPATCS',
+      tone: 'b',
+    },
+    {
+      name: 'Dynamic Programming, Greedy Algorithms',
+      issuer: 'University of Colorado Boulder',
+      date: 'Nov 2026',
+      verify: 'https://coursera.org/verify/Z1XQ0229E04S',
+      tone: 'g',
+    },
+    {
+      name: 'UX Design Fundamentals',
+      issuer: 'California Institute of the Arts',
+      date: 'Oct 2025',
+      verify: 'https://coursera.org/verify/C0MFPPKOX3EA',
+      tone: 'o',
+    },
+    {
+      name: 'Visual Elements of User Interface Design',
+      issuer: 'California Institute of the Arts',
+      date: 'Oct 2025',
+      verify: 'https://coursera.org/verify/V13CXCHXWGOH',
+      tone: 'y',
+    },
   ],
 };
